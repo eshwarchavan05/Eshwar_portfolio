@@ -48,20 +48,11 @@ export const metadata: Metadata = {
     title: `${profile.name} — ${profile.role}`,
     description: profile.summary,
     siteName: `${profile.name} Portfolio`,
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: `${profile.name} — ${profile.role}`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${profile.name} — ${profile.role}`,
     description: profile.summary,
-    images: ["/og-image.png"],
   },
   robots: {
     index: true,
