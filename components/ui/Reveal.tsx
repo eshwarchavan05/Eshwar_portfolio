@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { ReactNode } from "react";
 
 const variants: Variants = {
@@ -17,6 +17,10 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
+  // users who ask the OS for less motion get the content without the slide-in
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
+
   return (
     <motion.div
       initial="hidden"
