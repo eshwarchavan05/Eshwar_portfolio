@@ -91,6 +91,12 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${manrope.variable} ${jbmono.variable} font-body bg-ink-950 text-ink-50 antialiased`}
       >
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-ink-50 focus:px-3 focus:py-2 focus:text-sm focus:text-ink-950"
+        >
+          Skip to content
+        </a>
         {children}
       </body>
     </html>
