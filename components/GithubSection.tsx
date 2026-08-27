@@ -1,14 +1,16 @@
 import { Reveal } from "@/components/ui/Reveal";
-import { githubStats, profile } from "@/lib/data";
+import { profile } from "@/lib/data";
+import { getGithubStats } from "@/lib/github";
 import { ArrowUpRight } from "lucide-react";
 
-const stats = [
-  { label: "Public repositories", value: String(githubStats.publicRepos) },
-  { label: "Languages in active use", value: String(githubStats.topLanguages.length) },
-  { label: "Competitive programming", value: "200+" },
-];
+export async function GithubSection() {
+  const githubStats = await getGithubStats();
+  const stats = [
+    { label: "Public repositories", value: String(githubStats.publicRepos) },
+    { label: "Languages in active use", value: String(githubStats.topLanguages.length) },
+    { label: "Competitive programming", value: "200+" },
+  ];
 
-export function GithubSection() {
   return (
     <section className="border-b border-ink-800">
       <div className="mx-auto max-w-content px-6 py-20 md:py-28">
