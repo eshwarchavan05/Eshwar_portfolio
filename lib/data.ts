@@ -194,6 +194,28 @@ export const projects: Project[] = [
       outcomes: ["Live, publicly accessible demo", "Multiple selectable templates"],
     },
   },
+  {
+    slug: "taskmaster-pro",
+    name: "TaskMaster Pro",
+    tagline: "Kanban task manager with real-time sync",
+    description: "A MERN task management app with Kanban boards, subtasks, time tracking, a pomodoro timer and live updates over Socket.io.",
+    stack: ["React", "Node.js", "Express", "MongoDB", "Socket.io"],
+    highlights: [
+      "Drag-and-drop Kanban board synced across clients with Socket.io",
+      "Subtasks, comments and per-task time tracking",
+      "Route-level code splitting cut the main bundle from 230 kB to 100 kB",
+      "Pomodoro focus timer with long breaks and daily session count",
+    ],
+    github: "https://github.com/eshwarchavan05/taskmasterpro",
+    featured: false,
+    caseStudy: {
+      problem: "Student teams juggle tasks across chats and spreadsheets with no shared view of who is doing what.",
+      solution: "A shared Kanban workspace per project, with notifications and live updates so everyone sees changes instantly.",
+      architecture: "React SPA (lazy-loaded routes, context for auth/projects) talking to an Express + MongoDB API; Socket.io rooms per project broadcast task events.",
+      challenges: "Keeping board order consistent when several people drag cards at once, and handling auth errors without breaking the login form.",
+      outcomes: ["Real-time board updates", "Notifications page and live unread badge", "Unit-tested helpers"],
+    },
+  },
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
