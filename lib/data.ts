@@ -182,7 +182,12 @@ export const projects: Project[] = [
     tagline: "Multi-template resume builder with live preview",
     description: "A resume builder with multiple templates, live preview, and PDF export, built with React and Tailwind CSS.",
     stack: ["React", "Tailwind CSS"],
-    highlights: ["Multiple resume templates with live preview", "Client-side PDF export", "Live deployed demo"],
+    highlights: [
+      "Multiple resume templates with live preview and custom accent color",
+      "Auto-save to localStorage plus JSON import/export",
+      "PDF export with lazy-loaded libraries (main bundle ~690 kB -> 187 kB)",
+      "Live deployed demo",
+    ],
     github: "https://github.com/eshwarchavan05/ResumeBuilder",
     demo: "https://resume-builder-rose-xi-33.vercel.app",
     featured: false,
