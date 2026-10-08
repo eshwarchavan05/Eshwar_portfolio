@@ -6,11 +6,11 @@ import { Github, Linkedin, Menu, X } from "lucide-react";
 import { profile } from "@/lib/data";
 
 const links = [
-  { href: "#work", label: "Work" },
-  { href: "#stack", label: "Stack" },
-  { href: "#about", label: "About" },
-  { href: "#resume", label: "Resume" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#work", label: "Work" },
+  { href: "/#stack", label: "Stack" },
+  { href: "/#about", label: "About" },
+  { href: "/#resume", label: "Resume" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Nav() {
@@ -21,7 +21,7 @@ export function Nav() {
     <header className="sticky top-0 z-50 border-b border-ink-800/80 bg-ink-950/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-content items-center justify-between px-6 py-4">
         <Link
-          href="#top"
+          href="/"
           className="font-display text-sm font-semibold tracking-tight text-ink-50"
         >
           Eshwar Chavan
