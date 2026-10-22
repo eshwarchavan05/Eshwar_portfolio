@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
-import { X, Github, ExternalLink } from "lucide-react";
+import { X, Github, ExternalLink, FileText } from "lucide-react";
 import type { Project } from "@/lib/data";
 
 export function ProjectModal({
@@ -92,6 +93,13 @@ export function ProjectModal({
                   Live demo
                 </a>
               )}
+              <Link
+                href={`/projects/${project.slug}`}
+                className="ml-auto inline-flex items-center gap-2 px-2 py-2 text-sm text-ink-400 transition-colors hover:text-ink-50"
+              >
+                <FileText size={15} />
+                Full page
+              </Link>
             </div>
           </div>
         </Dialog.Content>
