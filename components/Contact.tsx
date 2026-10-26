@@ -1,4 +1,7 @@
-import { Mail, Github, Linkedin, ArrowUpRight } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { Mail, Github, Linkedin, ArrowUpRight, Copy, Check } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { profile } from "@/lib/data";
 
@@ -23,6 +26,25 @@ const channels = [
   },
 ];
 
+function CopyEmail() {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        navigator.clipboard?.writeText(profile.email).then(() => {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1800);
+        }).catch(() => {});
+      }}
+      className="mt-6 inline-flex items-center gap-2 text-sm text-ink-300 transition-colors hover:text-ink-50"
+    >
+      {copied ? <Check size={14} /> : <Copy size={14} />}
+      {copied ? "Copied" : "Copy email address"}
+    </button>
+  );
+}
+
 export function Contact() {
   return (
     <section id="contact">
@@ -38,6 +60,7 @@ export function Contact() {
             Reach out directly — happy to walk through any project above in
             more depth.
           </p>
+          <CopyEmail />
         </Reveal>
 
         <div className="mt-10 grid gap-px overflow-hidden rounded-md border border-ink-800 bg-ink-800 sm:grid-cols-3">
