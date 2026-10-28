@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Github, Linkedin, Menu, X } from "lucide-react";
 import { profile } from "@/lib/data";
 
@@ -16,6 +16,23 @@ const links = [
 export function Nav() {
   // section links were hidden below md with no way to reach them on phones
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+
+  // highlight the section currently in view
+  useEffect(() => {
+    const ids = links.map((l) => l.href.replace("/#", ""));
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    if (!els.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length) setActive(visible[0].target.id);
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink-800/80 bg-ink-950/80 backdrop-blur-md">
@@ -32,7 +49,10 @@ export function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className="text-sm text-ink-300 transition-colors hover:text-ink-50"
+              aria-current={active === l.href.replace("/#", "") ? "true" : undefined}
+              className={`text-sm transition-colors hover:text-ink-50 ${
+                active === l.href.replace("/#", "") ? "text-ink-50" : "text-ink-300"
+              }`}
             >
               {l.label}
             </a>
