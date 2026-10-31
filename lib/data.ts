@@ -221,6 +221,27 @@ export const projects: Project[] = [
       outcomes: ["Real-time board updates", "Notifications page and live unread badge", "Unit-tested helpers"],
     },
   },
+  {
+    slug: "salespulse",
+    name: "SalesPulse",
+    tagline: "Sales analytics dashboard",
+    description: "A React dashboard for exploring sales data: upload a CSV, clean it, and get revenue, product, region and customer breakdowns with charts.",
+    stack: ["React", "Vite", "Tailwind CSS", "Recharts"],
+    highlights: [
+      "CSV upload with a data-cleaning step before analysis",
+      "Revenue, product, region and customer views with interactive charts",
+      "Exploratory data analysis page for quick distributions and trends",
+    ],
+    github: "https://github.com/eshwarchavan05/salespulse",
+    featured: false,
+    caseStudy: {
+      problem: "Small businesses keep sales in spreadsheets but rarely get past totals - trends by product or region stay hidden.",
+      solution: "A browser-only dashboard: drop in a CSV and get the standard sales breakdowns without setting up a BI tool.",
+      architecture: "Client-side React app; parsing, cleaning and aggregation run in the browser, charts rendered with Recharts.",
+      challenges: "Handling messy real-world CSVs (missing values, inconsistent dates and currency formats) before any chart is drawn.",
+      outcomes: ["No backend needed - data never leaves the browser", "Multiple analysis views from one upload"],
+    },
+  },
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
